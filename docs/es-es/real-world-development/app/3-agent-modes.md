@@ -3,7 +3,7 @@ title: "Lección 3 - Modos de agente: Plan y Autopilot"
 description: "Explora los modos de agente: utiliza Plan para acordar un enfoque, Autopilot para crear el filtrado a partir de una incidencia e Interactive para revisar y verificar el resultado."
 authors:
   - geektrainer
-lastUpdated: 2026-10-05
+lastUpdated: 2026-10-22
 ---
 
 Empezamos añadiendo una pequeña funcionalidad al proyecto. Sin embargo, los cambios más amplios requieren un proceso más sólido. Por suerte, la aplicación GitHub Copilot está diseñada para adaptarse al flujo existente de una organización y garantizar que creamos lo adecuado de la forma correcta. Esta es la primera de varias lecciones en las que seguirás un proceso de desarrollo habitual dirigido por agentes: partirás de una incidencia para generar una funcionalidad, comprobarás que el código es válido y que la funcionalidad se comporta como se espera y, finalmente, la combinarás correctamente con el proyecto.
@@ -54,14 +54,17 @@ Empieza en modo Plan, revisa el plan y, después, utiliza Autopilot para impleme
 
 ## Iniciar una sesión desde la incidencia
 
-Antes de empezar, confirma que la PR de valoraciones por estrellas está combinada y que tu rama `main` local está actualizada.
+Confirma que la PR de valoraciones por estrellas está combinada y que la rama local `main` está actualizada antes de empezar.
 
-1. Selecciona **Issues** y abre **Allow users to filter games by category and publisher**.
-2. Selecciona **New session** y elige un **new working tree** basado en la rama `main` actualizada.
+1. En la barra lateral, dentro de **Sessions**, selecciona la carpeta del repositorio Tailspin Toys. Después, selecciona **Issues** en la navegación superior del repositorio y abre **Allow users to filter games by category and publisher**. Es una incidencia existente de la plantilla; no hace falta crear otra.
+2. Selecciona **New session** y elige un **new working tree** basado en `main` actualizado.
 
     ![Vista de una incidencia en la aplicación GitHub Copilot con una flecha que señala el botón New session](../../../_images/app-new-session-from-issue.png)
 
-3. Confirma que la incidencia está adjunta a la sesión y selecciona **Plan** en el selector de modo.
+3. Confirma que la incidencia está adjunta a la sesión y selecciona **Plan** en el selector de modos.
+
+> [!NOTE]
+> Si no se encuentra Node.js o npm, pide al agente que ejecute `node --version` y `npm --version`. Si funcionan en tu terminal, pero no en la sesión, comprueba `PATH` o la configuración del gestor de versiones de la aplicación y ciérrala por completo antes de volver a abrirla. Reintenta la operación y las comprobaciones fallidas; no reinstales npm solo porque el agente no lo encuentre.
 
 ## Planificar la funcionalidad de filtrado
 
@@ -77,7 +80,7 @@ El plan debe incluir lint, pruebas unitarias, pruebas E2E y comprobación de tip
 
 ## Aprobar Autopilot explícitamente
 
-Cuando estés conforme con el plan, selecciona **Approve and implement with autopilot** o la opción equivalente de tu versión. Confirma que el indicador de modo muestra **Autopilot**.
+Cuando estés conforme con el plan, selecciona **Approve and implement this plan** o la opción equivalente de tu versión. Comprueba el modo activo en lugar de suponer que la aprobación lo cambia. Confirma que el indicador muestra **Autopilot**.
 
 Copilot comenzará a implementar la funcionalidad. Verás cómo itera por el proceso, sigue el plan establecido, genera código e incluso ejecuta pruebas.
 
@@ -95,21 +98,27 @@ Una vez generado el código, hay que revisarlo antes de combinarlo, igual que cu
 
 ## Explorar la nueva funcionalidad
 
-El código parece correcto, pero ¿se ejecuta? Iniciemos la aplicación como antes y abramos el sitio en un lienzo de navegador.
+El código parece correcto, pero ¿se ejecuta? Inicia la aplicación como antes y abre el sitio en un canvas de navegador.
 
-1. Utiliza la indicación siguiente para pedir a Copilot que inicie la aplicación y abra la página en el lienzo de navegador:
+1. Envía este prompt para pedir a Copilot que inicie la aplicación y abra la página en el canvas:
 
     ```plaintext
     Start the app and open it in the browser canvas.
     ```
 
-2. En unos instantes, la aplicación se iniciará y se abrirá una ventana de navegador dentro de la aplicación Copilot.
-3. Confirma que las tarjetas de juegos valorados muestran su puntuación sobre cinco.
-4. Cuando termines, pide a Copilot que detenga el servidor de desarrollo que ha iniciado para esta sesión con la indicación siguiente:
+2. En unos instantes se iniciará la aplicación y se abrirá una ventana del navegador dentro de la aplicación Copilot.
+3. Selecciona una categoría y confirma que los resultados coinciden. Borra el filtro, selecciona una editorial y confirma que los resultados corresponden a esa editorial.
+4. Combina los filtros de categoría y editorial y compara los resultados con la incidencia y el plan aprobado. Si se admiten varias categorías, comprueba el comportamiento de combinación acordado.
+5. Prueba una combinación sin juegos coincidentes y comprueba el estado vacío. Borra o restablece los filtros y confirma que vuelve a aparecer la lista completa.
+6. Cuando termines, pide a Copilot que detenga el servidor de desarrollo iniciado para esta sesión:
 
     ```plaintext
     Stop the dev server and close the browser canvas.
     ```
+
+## Conserva esta sesión para las siguientes lecciones
+
+Todavía no crees ni combines la PR del filtrado. Conserva esta sesión, el árbol de trabajo y la rama para las Lecciones 4 a 8. A continuación, aplicarás instrucciones personalizadas al filtrado y después añadirás la habilidad y las mejoras de QA antes de crear y combinar la PR conjunta en la Lección 8. Puedes dejar la sesión inactiva después de detener el servidor y volver a ella en la lección siguiente.
 
 ## Resumen y pasos siguientes
 

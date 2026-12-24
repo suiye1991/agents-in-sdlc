@@ -27,7 +27,7 @@ Has:
 ## Sigue explorando
 
 - [Instala Copilot CLI en macOS, Windows y Linux][install-cli].
-- [Conoce Copilot CLI, sus comandos de barra y sus opciones][about-cli].
+- [Conoce Copilot CLI, sus comandos con barra inclinada y sus opciones][about-cli].
 - [Utiliza la GitHub CLI para repositorios y solicitudes de incorporación de cambios][gh-cli].
 - [Instala Git][git].
 - [Sigue las prácticas recomendadas para escribir prompts eficaces con código real][best-practices].
